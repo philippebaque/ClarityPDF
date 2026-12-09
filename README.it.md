@@ -27,7 +27,7 @@ I pacchetti pronti sono disponibili nella pagina [Releases](https://github.com/p
 
 - **macOS** (Universale Apple Silicon + Intel): `.dmg` oppure tramite Homebrew:
   ```bash
-  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  brew install --cask philippebaque/tap/claritypdf
   ```
 - **Windows** (x64): `.zip` portatile, `.msi` o `.exe`
 - **Linux** (x64): `.AppImage`, `.deb` o `.rpm`
