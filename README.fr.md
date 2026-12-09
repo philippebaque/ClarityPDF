@@ -27,7 +27,7 @@ Les installateurs sont disponibles dans la section [Releases](https://github.com
 
 - **macOS** (Universel Apple Silicon + Intel) : `.dmg` ou via Homebrew :
   ```bash
-  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  brew install --cask philippebaque/tap/claritypdf
   ```
 - **Windows** (x64) : `.zip` portable, `.msi` ou `.exe`
 - **Linux** (x64) : `.AppImage`, `.deb` ou `.rpm`
