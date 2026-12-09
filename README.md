@@ -27,7 +27,7 @@ Installers are published on the [Releases](https://github.com/philippebaque/Clar
 
 - **macOS** (Universal Apple Silicon + Intel): `.dmg` or via Homebrew:
   ```bash
-  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  brew install --cask philippebaque/tap/claritypdf
   ```
 - **Windows** (x64): portable `.zip`, `.msi`, or `.exe`
 - **Linux** (x64): `.AppImage`, `.deb`, or `.rpm`
