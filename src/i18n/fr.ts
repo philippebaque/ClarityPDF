@@ -130,4 +130,11 @@ export const fr: TranslationStrings = {
   close: "Fermer",
   errorTitle: "Erreur",
   errorInvalidFile: "Veuillez sélectionner un fichier PDF valide (.pdf).",
+  updateModalTitle: "Nouvelle version disponible",
+  updateAvailableText:
+    "La version {latest} est disponible (vous utilisez actuellement la version v{current}).",
+  updateDownloadLabel: "Adresse de téléchargement :",
+  updateOpenDownloadButton: "Ouvrir la page de téléchargement",
+  updateLaterButton: "Plus tard",
+  updateQuitButton: "Quitter l'application",
 };

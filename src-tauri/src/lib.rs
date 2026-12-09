@@ -279,6 +279,11 @@ fn reveal_in_file_manager(app: AppHandle, path: String) -> Result<(), String> {
         .map_err(|e| format!("Failed to open file location: {e}"))
 }
 
+#[tauri::command]
+fn quit_app(app: AppHandle) {
+    app.exit(0);
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -292,7 +297,8 @@ pub fn run() {
             get_settings,
             save_settings,
             save_compressed_pdf,
-            reveal_in_file_manager
+            reveal_in_file_manager,
+            quit_app
         ])
         .run(tauri::generate_context!())
         .expect("error while running ClarityPDF application");

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { getVersion } from "@tauri-apps/api/app";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { AlertCircle, Loader2, X } from "lucide-react";
 
 import {
@@ -20,8 +22,28 @@ import { PdfPreview } from "./components/PdfPreview";
 import { SaveChoiceModal } from "./components/SaveChoiceModal";
 import { SettingsModal } from "./components/SettingsModal";
 import { HelpModal } from "./components/HelpModal";
+import { UpdateAvailableInfo, UpdateModal } from "./components/UpdateModal";
 
 const ALL_PRESETS: CompressionPresetId[] = ["lossless", "high", "balanced", "compact"];
+const LATEST_RELEASE_API = "https://api.github.com/repos/philippebaque/ClarityPDF/releases/latest";
+const RELEASES_PAGE_URL = "https://github.com/philippebaque/ClarityPDF/releases/latest";
+
+function compareSemver(a: string, b: string): number {
+  const parse = (v: string) =>
+    v
+      .replace(/^v/i, "")
+      .split("-")[0]
+      .split(".")
+      .map((n) => parseInt(n, 10) || 0);
+  const pa = parse(a);
+  const pb = parse(b);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
 
 export function App() {
   const [settings, setSettings] = useState<AppSettings>({
@@ -49,6 +71,7 @@ export function App() {
   const [showSaveChoice, setShowSaveChoice] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateAvailableInfo | null>(null);
 
   const t = TRANSLATIONS[language];
 
@@ -64,6 +87,40 @@ export function App() {
       .catch(() => {});
   }, []);
 
+  // Check GitHub Releases for a newer version on startup (silent if offline)
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const currentVersion = await getVersion().catch(() => "0.2.1");
+        const res = await fetch(LATEST_RELEASE_API, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          tag_name?: string;
+          html_url?: string;
+          draft?: boolean;
+          prerelease?: boolean;
+        };
+        if (cancelled || !data.tag_name || data.draft || data.prerelease) return;
+        const latestVersion = data.tag_name.replace(/^v/i, "");
+        if (compareSemver(latestVersion, currentVersion) > 0) {
+          setUpdateInfo({
+            currentVersion,
+            latestVersion,
+            downloadUrl: data.html_url || RELEASES_PAGE_URL,
+          });
+        }
+      } catch {
+        // Ignore network/offline failures silently
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Close open modals on Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -71,6 +128,7 @@ export function App() {
         setShowSaveChoice(false);
         setShowSettings(false);
         setShowHelp(false);
+        setUpdateInfo(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -359,6 +417,20 @@ export function App() {
       )}
 
       {showHelp && <HelpModal t={t} language={language} onClose={() => setShowHelp(false)} />}
+
+      {updateInfo && (
+        <UpdateModal
+          t={t}
+          info={updateInfo}
+          onOpenDownload={() => {
+            openUrl(updateInfo.downloadUrl).catch(() => {});
+          }}
+          onQuitApp={() => {
+            invoke("quit_app").catch(() => {});
+          }}
+          onClose={() => setUpdateInfo(null)}
+        />
+      )}
     </div>
   );
 }

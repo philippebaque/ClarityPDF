@@ -1,6 +1,6 @@
 [package]
 name = "clarity-pdf"
-version = "0.2.0"
+version = "0.2.1"
 description = "Cross-platform PDF compressor preserving readability"
 authors = ["ClarityPDF"]
 edition = "2021"

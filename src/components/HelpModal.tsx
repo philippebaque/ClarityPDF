@@ -13,7 +13,7 @@ interface HelpModalProps {
 }
 
 export function HelpModal({ t, language, onClose }: HelpModalProps) {
-  const [appVersion, setAppVersion] = useState<string>("0.2.0");
+  const [appVersion, setAppVersion] = useState<string>("0.2.1");
 
   useEffect(() => {
     getVersion()

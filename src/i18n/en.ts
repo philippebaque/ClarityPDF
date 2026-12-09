@@ -127,4 +127,11 @@ export const en: TranslationStrings = {
   close: "Close",
   errorTitle: "Error",
   errorInvalidFile: "Please select a valid PDF file (.pdf).",
+  updateModalTitle: "New version available",
+  updateAvailableText:
+    "Version {latest} is available (you are currently using v{current}).",
+  updateDownloadLabel: "Download address:",
+  updateOpenDownloadButton: "Open download page",
+  updateLaterButton: "Later",
+  updateQuitButton: "Quit app",
 };

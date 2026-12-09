@@ -87,4 +87,10 @@ export interface TranslationStrings {
   close: string;
   errorTitle: string;
   errorInvalidFile: string;
+  updateModalTitle: string;
+  updateAvailableText: string;
+  updateDownloadLabel: string;
+  updateOpenDownloadButton: string;
+  updateLaterButton: string;
+  updateQuitButton: string;
 }
