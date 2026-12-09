@@ -25,7 +25,10 @@ Molti compressori riducono le immagini a 72 DPI in modo predefinito: il file pes
 
 I pacchetti pronti sono disponibili nella pagina [Releases](https://github.com/philippebaque/ClarityPDF/releases):
 
-- **macOS** (Universale Apple Silicon + Intel): `.dmg`
+- **macOS** (Universale Apple Silicon + Intel): `.dmg` oppure tramite Homebrew:
+  ```bash
+  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  ```
 - **Windows** (x64): `.zip` portatile, `.msi` o `.exe`
 - **Linux** (x64): `.AppImage`, `.deb` o `.rpm`
 

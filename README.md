@@ -25,7 +25,10 @@ Many PDF compressors drop images down to 72 DPI by default, which saves space at
 
 Installers are published on the [Releases](https://github.com/philippebaque/ClarityPDF/releases) page:
 
-- **macOS** (Universal Apple Silicon + Intel): `.dmg`
+- **macOS** (Universal Apple Silicon + Intel): `.dmg` or via Homebrew:
+  ```bash
+  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  ```
 - **Windows** (x64): portable `.zip`, `.msi`, or `.exe`
 - **Linux** (x64): `.AppImage`, `.deb`, or `.rpm`
 

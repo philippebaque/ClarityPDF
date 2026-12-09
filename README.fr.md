@@ -25,7 +25,10 @@ Beaucoup d'outils de compression descendent les images à 72 DPI par défaut : l
 
 Les installateurs sont disponibles dans la section [Releases](https://github.com/philippebaque/ClarityPDF/releases) :
 
-- **macOS** (Universel Apple Silicon + Intel) : `.dmg`
+- **macOS** (Universel Apple Silicon + Intel) : `.dmg` ou via Homebrew :
+  ```bash
+  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  ```
 - **Windows** (x64) : `.zip` portable, `.msi` ou `.exe`
 - **Linux** (x64) : `.AppImage`, `.deb` ou `.rpm`
 

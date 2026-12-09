@@ -25,7 +25,10 @@ Muchos compresores bajan las imágenes a 72 DPI por defecto: el archivo ocupa me
 
 Los instaladores están disponibles en la página de [Releases](https://github.com/philippebaque/ClarityPDF/releases):
 
-- **macOS** (Universal Apple Silicon + Intel): `.dmg`
+- **macOS** (Universal Apple Silicon + Intel): `.dmg` o con Homebrew:
+  ```bash
+  brew install --cask --no-quarantine philippebaque/tap/claritypdf
+  ```
 - **Windows** (x64): `.zip` portable, `.msi` o `.exe`
 - **Linux** (x64): `.AppImage`, `.deb` o `.rpm`
 
